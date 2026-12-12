@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "au.users"
-version = "0.1.0"
+version = providers.gradleProperty("sdkVersion").getOrElse("0.1.0")
 
 android {
     namespace = "au.users.auth"
@@ -40,6 +40,13 @@ dependencies {
 }
 
 publishing {
+    repositories {
+        maven {
+            name = "Release"
+            url = layout.buildDirectory.dir("release-maven").get().asFile.toURI()
+        }
+    }
+
     publications {
         register<MavenPublication>("release") {
             artifactId = "auth-android"

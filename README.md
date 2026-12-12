@@ -4,13 +4,13 @@ Add Users.au sign-in to an Android app using Kotlin. AppAuth uses a browser Cust
 
 ## Install
 
-Requires Android 6.0 (API 23) or later. Build the source with JDK 17 and Android SDK Platform 35. The SDK can be published to your local Maven cache with the included Gradle wrapper.
+Requires Android 6.0 (API 23) or later. Download the Maven ZIP from a [GitHub Release](https://github.com/Users-au/android-client/releases), extract it into `vendor/users-au-maven` next to your app project's `settings.gradle.kts`, and add it to the project's dependency repositories alongside `google()` and `mavenCentral()`.
 
-```shell
-./gradlew :sdk:publishReleasePublicationToMavenLocal
+```kotlin
+maven { url = uri("vendor/users-au-maven") }
 ```
 
-In your app, add `mavenLocal()`, `google()`, and `mavenCentral()` to dependency repositories, then add the following dependency.
+Use the version from the downloaded release in your app's dependencies.
 
 ```kotlin
 dependencies {
@@ -18,7 +18,13 @@ dependencies {
 }
 ```
 
-The same module can be built as an AAR with `./gradlew :sdk:assembleRelease`.
+To build from source, use JDK 17 and Android SDK Platform 35. Publish the SDK to your local Maven cache with the included Gradle wrapper.
+
+```shell
+./gradlew :sdk:publishReleasePublicationToMavenLocal
+```
+
+Use `mavenLocal()` as the repository when consuming that build. You can also build the AAR with `./gradlew :sdk:assembleRelease`.
 
 ## Register the app
 
@@ -102,5 +108,7 @@ To sign out, clear the app's tokens and any app session, then open `auth.configu
 ## Development
 
 Run `./gradlew :sdk:testDebugUnitTest :sdk:assembleRelease`. With a sandbox tenant, verify sign-in, cancellation, loading UserInfo, refreshing tokens, and signing in as a different user after sign-out on an Android device or emulator.
+
+GitHub Actions runs unit tests and Android Lint, then builds the Maven publication for pull requests and pushes to `main`. To publish a version, push a stable tag such as `v0.1.0` on a commit already on `main`. Actions takes the package version from the tag and attaches the Maven ZIP, the AAR, and their SHA-256 checksums to the GitHub Release.
 
 [MIT license](LICENSE)

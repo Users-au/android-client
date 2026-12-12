@@ -1,16 +1,46 @@
-# Users.au Android Client
+<div align="center">
 
-Add Users.au sign-in to an Android app using Kotlin. AppAuth uses a browser Custom Tab when available and a system browser otherwise. The SDK provides authorization code exchange with S256 PKCE, token refresh, and a typed Users.au user profile. Your tenant controls the sign-in methods and verification steps.
+# Users.au Android SDK
+
+**Hosted sign-in for Kotlin apps.**
+
+[Install](#install) · [Register the app](#register-the-app) · [Sign in](#sign-in) · [Preview](#usersau-in-action) · [English docs](https://docs.users.au/integrations/android-client) · [简体中文](https://docs.users.au/zh/integrations/android-client)
+
+[![CI](https://img.shields.io/github/actions/workflow/status/Users-au/android-client/ci.yml?branch=main&style=flat-square)](https://github.com/Users-au/android-client/actions/workflows/ci.yml) [![MIT license](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
+
+</div>
+
+The SDK opens a browser Custom Tab when available and returns to your app when sign-in finishes.
+Use Gradle to add the SDK to an Android 6.0 or later app.
+
+| OAuth 2.0 with PKCE | Session renewal | User profiles |
+| --- | --- | --- |
+| S256 authorization code flow for public clients. | Refresh tokens when your app needs a new access token. | Read typed identity claims from UserInfo. |
+
+> [!IMPORTANT]
+> Use a public authorization-code client with the exact callback registered for your app.
 
 ## Install
 
-Requires Android 6.0 (API 23) or later. Download the Maven ZIP from a [GitHub Release](https://github.com/Users-au/android-client/releases), extract it into `vendor/users-au-maven` next to your app project's `settings.gradle.kts`, and add it to the project's dependency repositories alongside `google()` and `mavenCentral()`.
+### Build from source
+
+Clone this repository and use JDK 17 with Android SDK Platform 35. Publish the SDK to your local Maven cache with the included Gradle wrapper.
+
+```sh
+./gradlew :sdk:publishReleasePublicationToMavenLocal
+```
+
+Add `mavenLocal()`, `google()` and `mavenCentral()` to your app's dependency repositories.
+
+### Install a tagged release
+
+For a [tagged GitHub Release](https://github.com/Users-au/android-client/releases), extract its Maven ZIP into `vendor/users-au-maven` next to your app project's `settings.gradle.kts`. Add the following repository alongside `google()` and `mavenCentral()`.
 
 ```kotlin
 maven { url = uri("vendor/users-au-maven") }
 ```
 
-Use the version from the downloaded release in your app's dependencies.
+Use the version you built or downloaded in your app's dependencies.
 
 ```kotlin
 dependencies {
@@ -18,13 +48,7 @@ dependencies {
 }
 ```
 
-To build from source, use JDK 17 and Android SDK Platform 35. Publish the SDK to your local Maven cache with the included Gradle wrapper.
-
-```shell
-./gradlew :sdk:publishReleasePublicationToMavenLocal
-```
-
-Use `mavenLocal()` as the repository when consuming that build. You can also build the AAR with `./gradlew :sdk:assembleRelease`.
+To build an AAR directly, run `./gradlew :sdk:assembleRelease`.
 
 ## Register the app
 
@@ -104,6 +128,20 @@ Treat `Reason.CANCELLED` as a normal dismissal. If the device has no compatible 
 Use app-private storage encrypted with a key from the Android Keystore if you need to keep the app signed in across launches. Call `auth.refresh(tokens)` before expiry and replace the stored token set with the returned value. Refresh one request at a time per session because the server may rotate the refresh token. If the session can no longer be renewed, sign in again.
 
 To sign out, clear the app's tokens and any app session, then open `auth.configuration.browserLogoutUri` in the same system browser used for sign-in to end the Users.au browser session. To offer an explicit account switch, call `auth.signInIntent(forceLogin = true)`.
+
+## Users.au in action
+
+Users.au presents your project's hosted sign-in and verification screens in the system browser. These examples show the hosted experience. Your project settings determine which sign-in methods appear.
+
+<table>
+  <tr><th>Hosted sign-in</th><th>Verification step</th></tr>
+  <tr>
+    <td width="50%"><img src="https://raw.githubusercontent.com/Users-au/frontend-client/4725269718010c1f4a123c1ae23b9cb23cd2ea79/docs/images/usersau-social.png" alt="Users.au sign-in with email and configured social providers" width="420"></td>
+    <td width="50%"><img src="https://raw.githubusercontent.com/Users-au/frontend-client/4725269718010c1f4a123c1ae23b9cb23cd2ea79/docs/images/usersau-mfa.png" alt="Users.au authenticator-code challenge and recovery-code option" width="420"></td>
+  </tr>
+</table>
+
+[Users.au website](https://www.users.au) · [Image sources](https://github.com/Users-au/frontend-client/blob/4725269718010c1f4a123c1ae23b9cb23cd2ea79/docs/images/README.md)
 
 ## Development
 

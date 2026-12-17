@@ -52,7 +52,7 @@ To build an AAR directly, run `./gradlew :sdk:assembleRelease`.
 
 ## Register the app
 
-Ask your tenant administrator for a **public authorization-code client ID** and register this app's exact callback URL. Use a separate client for each platform. The tenant's web application setup issues a confidential client by default. Users.au operators can provision the public client with the server's Laravel Passport tooling. Use the primary HTTPS URL shown in your tenant settings as the issuer.
+In your Users.au project, open **Connected applications (OAuth)** and create an **Android** application. Enter the `applicationId` from the app module's Gradle file and the exact callback URL for your app. Copy the Client ID and Issuer URL from the application's settings. The Android application type creates a public client that signs in using S256 PKCE.
 
 For a custom scheme, choose a reverse-domain scheme you control and register the full `au.example.app:/oauth/callback` URL in Users.au. In the app's Gradle file, set AppAuth's manifest placeholder.
 
@@ -80,7 +80,7 @@ For verified Android App Links, register an exact HTTPS URL such as `https://app
 </activity>
 ```
 
-Declare `xmlns:tools="http://schemas.android.com/tools"` on the manifest if needed. [Android App Links](https://developer.android.com/training/app-links) · [AppAuth Android](https://github.com/openid/AppAuth-Android#capturing-the-authorization-redirect)
+Declare `xmlns:tools="http://schemas.android.com/tools"` on the manifest if needed. [Android App Links](https://developer.android.com/training/app-links) · [AppAuth Android](https://github.com/openid/AppAuth-Android#capturing-the-authorization-redirect) · [Jetpack Compose starter](https://github.com/Users-au/android-starter-kit)
 
 ## Sign in
 

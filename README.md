@@ -129,6 +129,10 @@ Use app-private storage encrypted with a key from the Android Keystore if you ne
 
 To sign out, clear the app's tokens and any app session, then open `auth.configuration.browserLogoutUri` in the same system browser used for sign-in to end the Users.au browser session. To offer an explicit account switch, call `auth.signInIntent(forceLogin = true)`.
 
+## Manage users from your backend
+
+The [User Management API](https://docs.users.au/guide/server-user-management) needs a server application's secret, so this SDK does not include it. Never put that secret in an app: anyone can extract it from the app package and use it on every user in the project. To let staff block, sign out or delete users from the app, send the request to your own backend. Check that the signed-in person is allowed to do it, then call Users.au with the [Node.js](https://github.com/Users-au/frontend-client#user-management-api-on-nodejs) or [Laravel](https://github.com/Users-au/laravel-client#user-management-api) SDK.
+
 ## Users.au in action
 
 Users.au presents your project's hosted sign-in and verification screens in the system browser. These examples show the hosted experience. Your project settings determine which sign-in methods appear.

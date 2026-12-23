@@ -8,6 +8,8 @@
 
 [![CI](https://img.shields.io/github/actions/workflow/status/Users-au/android-client/ci.yml?branch=main&style=flat-square)](https://github.com/Users-au/android-client/actions/workflows/ci.yml) [![MIT license](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
+<img src="https://docs.users.au/images/integrations/android.svg" width="650" alt="Android phone displaying Users.au sign-in in a browser Custom Tab">
+
 </div>
 
 The SDK opens a browser Custom Tab when available and returns to your app when sign-in finishes.
